@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+
+# Build output and intermediate renders (regenerable)
+clips/
+logs/
+*.log
+*_video.mp4
+*_mudo.mp4
+tv/audio/*.wav
+
+# Large downloaded or duplicated material (kept outside the repo)
+web_obras/
+geo/
+PARA_DRIVE/
+drive_subida/
