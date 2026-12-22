@@ -9,6 +9,8 @@ from render import (W, H, FPS, CREAM, GOLD, GOLD_L, NAVY, clamp, ease_out, ease_
                     reveal, gold_line, star, text_w, finish, NAVY_IMG, GRAD_B, GRAD_T, ENDBG,
                     SERIF, SERIF_I, SERIF_B, SANS, SANS_L, SANS_M, SANS_B)
 from render2 import cover
+import story_safe
+story_safe.apply(globals(), bottom=(1480, 200))
 
 ROOT = R.ROOT
 CLIPS = os.path.join(ROOT, "clips")

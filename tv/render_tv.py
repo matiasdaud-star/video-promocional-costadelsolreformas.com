@@ -14,6 +14,8 @@ from render import (W, H, FPS, CREAM, GOLD, GOLD_L, NAVY, NAVY_D, clamp, ease_ou
                     draw_text, reveal, gold_line, text_w, finish, NAVY_IMG, GRAD_B, GRAD_T, ENDBG,
                     SERIF, SERIF_I, SERIF_B, SANS, SANS_L, SANS_M, SANS_B)
 from render2 import cover
+import story_safe
+story_safe.apply(globals())
 
 LANG = os.environ.get("AD_LANG", "es")
 CUT = os.environ.get("AD_CUT", "main")
@@ -741,7 +743,7 @@ def build_caps():
             caps.append((66.5 + pc[1][0], 66.5 + 4.4, pc[1][1]))
     return sorted(caps)
 CAPS = build_caps()
-CAP_Y = 1640
+CAP_Y = 1560 if story_safe.ON else 1640
 
 def wrap(words, f, maxw):
     lines, cur_ = [], []
@@ -803,7 +805,7 @@ def draw_chapters(L, t):
 
 def overlay(t, fr):
     L = new_layer()
-    draw_chapters(L, t)
+    if not story_safe.ON: draw_chapters(L, t)
     draw_caps(L, t)
     return flat(fr, L)
 
@@ -823,7 +825,7 @@ def render_frame(t, with_cover=True):
     return overlay(t, background(t))
 
 def out_path():
-    return os.path.join(ROOT, "out", f"tv_{CUT}_{LANG}_video.mp4")
+    return os.path.join(ROOT, "out", f"tv_{CUT}_{LANG}{'_story' if story_safe.ON else ''}_video.mp4")
 
 def main():
     os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
