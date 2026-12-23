@@ -553,7 +553,7 @@ def main():
     n = int(TOTAL * FPS)
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                          "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-profile:v", "high", "-level", "4.2", "-g", "60", "-maxrate", "25M", "-bufsize", "40M", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                           out], stdin=subprocess.PIPE)
     for i in range(n):
         p.stdin.write(render_frame(i / FPS).tobytes())
