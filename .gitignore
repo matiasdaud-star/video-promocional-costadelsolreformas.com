@@ -22,3 +22,9 @@ geo/
 PARA_DRIVE/
 drive_subida/
 /clips
+
+# Navidad: frames extraídos y logs (regenerables)
+navidad/villa_frames/
+navidad/logs_*.txt
+navidad/render_all.log
+navidad/out/stills/
