@@ -29,3 +29,6 @@ navidad/logs_*.txt
 navidad/render_all.log
 navidad/out/stills/
 
+
+# Temporales del codificador x265
+x265_2pass.log*
