@@ -103,7 +103,7 @@ VO_TXT = {
         "Costa del Sol Reformas. | Ask for your free quote."],
 }[LANG]
 VO_LEN = {"es": [4.83, 5.25, 6.03, 4.52, 3.55, 3.32, 3.40],   # voz: Eduardo Belmonte
-          "en": [5.15, 4.75, 6.11, 5.72, 4.13, 3.32, 3.32]}[LANG]
+          "en": [4.60, 4.75, 5.88, 5.56, 3.55, 3.47, 3.00]}[LANG]   # inglés también con Eduardo
 
 # ---------------- imágenes ----------------
 def grade(im):
