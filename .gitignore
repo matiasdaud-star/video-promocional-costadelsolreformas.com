@@ -29,5 +29,3 @@ navidad/logs_*.txt
 navidad/render_all.log
 navidad/out/stills/
 
-# Caseta mini gym: originales de obra (en Drive, no en el repo público)
-originales/caseta_gym/
