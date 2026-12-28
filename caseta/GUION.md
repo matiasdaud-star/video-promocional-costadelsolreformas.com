@@ -50,10 +50,8 @@ La marca del fabricante no aparece en el vídeo.
 | 41,6 | Tarjeta final | «Tu gimnasio en casa»; teléfono; web | «Pide tu presupuesto sin compromiso. Costa del Sol Reformas.» |
 
 Voces:
-- Español: Marisol.
-- Inglés: Harrison.
-
-Son las mismas voces que en la pared de TV. La música es `audio/musica_v3_vidiq.mp3`, a 126 BPM, empalmada por compases.
+- Español: Eduardo Belmonte, la voz clonada del project manager, porque tiene acento de España. La primera versión con Marisol está en `vo_es_marisol/`.
+- Inglés: Harrison. La música es `audio/musica_v3_vidiq.mp3`, a 126 BPM, empalmada por compases.
 
 ## Reel de 30 s (solo música)
 

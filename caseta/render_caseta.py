@@ -102,7 +102,7 @@ VO_TXT = {
         "The result: a private gym, | just steps from home.",
         "Costa del Sol Reformas. | Ask for your free quote."],
 }[LANG]
-VO_LEN = {"es": [5.80, 5.56, 7.24, 6.61, 4.44, 4.05, 4.05],
+VO_LEN = {"es": [4.83, 5.25, 6.03, 4.52, 3.55, 3.32, 3.40],   # voz: Eduardo Belmonte
           "en": [5.15, 4.75, 6.11, 5.72, 4.13, 3.32, 3.32]}[LANG]
 
 # ---------------- imágenes ----------------
