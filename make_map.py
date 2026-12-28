@@ -5,9 +5,10 @@ import os, sys, json, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import render as R
-from render import W, H, FPS, GOLD, GOLD_L, CREAM, NAVY, NAVY_D, clamp, ease_io, ease_out, font, draw_text, SANS_M, SANS_L, SANS_B
+from render import FPS, GOLD, GOLD_L, CREAM, NAVY, NAVY_D, clamp, ease_io, ease_out, font, draw_text, SANS_M, SANS_L, SANS_B
 
 ROOT = R.ROOT
+W = int(os.environ.get("MAP_W", R.W)); H = int(os.environ.get("MAP_H", R.H))
 LANG = os.environ.get("AD_LANG", "es")
 OUT = os.environ.get("MAP_OUT") or os.path.join(ROOT, "clips", "n_mapa" if LANG == "es" else "n_mapa_" + LANG)
 LBL = {"es": dict(spain="ESPAÑA", sea="Mar Mediterráneo"), "en": dict(spain="SPAIN", sea="Mediterranean Sea")}[LANG]
@@ -87,7 +88,7 @@ def graticule(d, lat0, lon0, Rpx, alpha):
         if len(pts) > 1: d.line(pts, fill=col, width=SS)
 
 # cámara
-R0 = 0.36 * W * SS                         # globo entero
+R0 = 0.36 * min(W, H * 0.75) * SS                         # globo entero
 R1 = EARTH_KM * WW / 62.0                  # ~62 km de ancho al final
 C0 = (math.radians(22), math.radians(-28))
 C1 = (math.radians(PIN[0]), math.radians(PIN[1]))
@@ -102,6 +103,8 @@ def camera(t):
     return lat0, lon0, Rpx
 
 CITIES = [("Estepona", 36.426, -5.146), ("Marbella", 36.510, -4.885), ("Fuengirola", 36.540, -4.625)]
+if os.environ.get("MAP_CITIES") == "benalmadena":
+    CITIES = [("Fuengirola", 36.540, -4.625), ("Málaga", 36.721, -4.421)]
 
 _glow = None
 def frame(t):

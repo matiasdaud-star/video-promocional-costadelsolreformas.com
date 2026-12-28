@@ -32,3 +32,8 @@ navidad/out/stills/
 
 # Temporales del codificador x265
 x265_2pass.log*
+
+# Caseta: intermedios regenerables
+caseta/logs/
+caseta/audio/*.wav
+caseta/out/stills/
