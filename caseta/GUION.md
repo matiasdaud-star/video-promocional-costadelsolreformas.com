@@ -51,7 +51,9 @@ La marca del fabricante no aparece en el vídeo.
 
 Voces:
 - Español: Eduardo Belmonte, la voz clonada del project manager, porque tiene acento de España. La primera versión con Marisol está en `vo_es_marisol/`.
-- Inglés: Harrison. La música es `audio/musica_v3_vidiq.mp3`, a 126 BPM, empalmada por compases.
+- Inglés: también Eduardo Belmonte (la primera versión con Harrison está en `vo_en_harrison/`).
+
+La música es `audio/musica_v3_vidiq.mp3`, a 126 BPM, empalmada por compases.
 
 ## Reel de 30 s (solo música)
 
