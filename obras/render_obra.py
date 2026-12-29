@@ -74,9 +74,13 @@ def clip_frame(name, sec):
     d = os.path.join(CLIPS, name)
     if name not in _cn: _cn[name] = len([f for f in os.listdir(d) if f.endswith((".jpg", ".png"))])
     n = _cn[name]
-    i = int(clamp(sec * FPS, 0, n - 1)) + 1
+    fi = clamp(sec * FPS, 0, n - 1)
+    i = int(fi) + 1
     ext = ".png" if os.path.exists(os.path.join(d, f"{i:04d}.png")) else ".jpg"
     im = Image.open(os.path.join(d, f"{i:04d}{ext}")).convert("RGB")
+    fr_ = fi - int(fi)
+    if fr_ > 0.05 and i < n:      # cámara lenta: mezcla con el fotograma siguiente para que no salte
+        im = Image.blend(im, Image.open(os.path.join(d, f"{i + 1:04d}{ext}")).convert("RGB"), fr_)
     return im if name.startswith("cg_mapa") else grade(im)
 
 def place(im, zoom=1.0, fx=0.5, fy=0.5, maxr=None):

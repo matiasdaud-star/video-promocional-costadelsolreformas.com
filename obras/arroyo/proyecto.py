@@ -6,22 +6,22 @@ T = {
  "es": dict(
     hook1="De los años 90", hook2="a estrenar", hook_sub="REFORMA · ARROYO DE LA MIEL", hook_k=0.86,
     before="ANTES", brief="EL ENCARGO", ilus="Imagen ilustrativa",
-    real="COCINA ACTUAL", ia_t="¿Y la cocina? | Así podría quedar",
+    real="ANTES", ia_t="Y así quedó | la cocina",
     steps=["NIVELACIÓN", "VENTANAS NUEVAS", "SUELO NUEVO"],
     terrazo="SUELO ANTIGUO", nuevo="SUELO NUEVO", after="Así quedó",
     scope_k="LA REFORMA", scope_t="Llave en mano",
-    scope=["Suelo nuevo en toda la casa", "Nivelación del pavimento", "Ventanas nuevas", "Baño renovado"],
+    scope=["Suelo nuevo en toda la casa", "Nivelación del pavimento", "Ventanas nuevas", "Baño renovado", "Cocina nueva"],
     end_t="Tu casa, como nueva", end_s="REFORMAS INTEGRALES · COSTA DEL SOL",
     cta="Pide tu presupuesto sin compromiso", cta_sub="PRESUPUESTO GRATIS · RESPUESTA EN 24 H",
     url="costadelsolreformas.com"),
  "en": dict(
     hook1="From the 90s", hook2="to brand new", hook_sub="RENOVATION · ARROYO DE LA MIEL", hook_k=0.86,
     before="BEFORE", brief="THE BRIEF", ilus="Illustrative image",
-    real="CURRENT KITCHEN", ia_t="And the kitchen? | It could look like this",
+    real="BEFORE", ia_t="And here's how | the kitchen turned out",
     steps=["LEVELLING", "NEW WINDOWS", "NEW FLOORING"],
     terrazo="OLD FLOOR", nuevo="NEW FLOOR", after="The result",
     scope_k="THE RENOVATION", scope_t="Turnkey",
-    scope=["New flooring throughout", "Floor levelling", "New windows", "Bathroom renovated"],
+    scope=["New flooring throughout", "Floor levelling", "New windows", "Bathroom renovated", "New kitchen"],
     end_t="Your home, like new", end_s="FULL RENOVATIONS · COSTA DEL SOL",
     cta="Ask for your free quote", cta_sub="FREE QUOTE · REPLY WITHIN 24 H",
     url="costadelsolreformas.com/en"),
@@ -32,18 +32,18 @@ VO_TXT = {
         "Después, cambiamos todas las ventanas.",
         "Y un suelo nuevo efecto madera, | continuo, de las habitaciones a la cocina.",
         "Suelos, ventanas y baño renovados, | con nuestro propio equipo | y sin complicaciones para el cliente.",
-        "¿Y la cocina? | Así podría quedar con muebles nuevos, | diseñada a medida.",
+        "Y así quedó la cocina: | muebles nuevos, diseñados a medida.",
         "Pide tu presupuesto sin compromiso. | Costa del Sol Reformas."],
  "en": ["In Arroyo de la Miel, this flat was still stuck in the nineties: | terrazzo floors, old windows | and a tired kitchen.",
         "First, the old floor came up, | and we levelled the whole subfloor.",
         "Then we replaced every window.",
         "And new wood-effect flooring, | running seamlessly from the bedrooms to the kitchen.",
         "Floors, windows and bathroom renovated, | by our own team, | with no hassle for the client.",
-        "And the kitchen? | Here's how it could look with new units, | designed to measure.",
+        "And here's how the kitchen turned out: | new units, designed to measure.",
         "Costa del Sol Reformas. | Ask for your free quote."],
 }[LANG]
-VO_LEN = {"es": [7.24, 3.47, 2.12, 5.72, 5.96, 5.56, 3.08],      # voz: Eduardo Belmonte
-          "en": [7.24, 3.47, 2.12, 5.72, 5.96, 5.56, 3.08]}[LANG]  # se actualiza al grabar el inglés
+VO_LEN = {"es": [7.24, 3.47, 2.12, 5.72, 5.96, 3.63, 3.08],      # voz: Eduardo Belmonte
+          "en": [7.24, 3.47, 2.12, 5.72, 5.96, 3.63, 3.08]}[LANG]  # se actualiza al grabar el inglés
 
 S = lambda t, d, fn, fade=0.0, **kw: dict(t=t, d=d, fn=fn, fade=fade, kw=kw)
 COC_ANTES = ("clip", "ao_cocina_antes", 0.4)
@@ -61,11 +61,11 @@ if CUT == "main":
         S(9.2, 2.2, sc_clip, 0.2, name="ao_cocina_antes", t0=0.2, zoom=(1.02, 1.08)),
         S(11.4, 3.2, sc_clip, 0.25, name="ao_nivel", t0=0.4, zoom=(1.0, 1.05), step=1),
         S(14.6, 3.0, sc_clip, 0.2, name="ao_ventana", t0=1.8, zoom=(1.0, 1.04), step=2),
-        S(17.6, 4.8, sc_clip, 0.2, name="ao_suelo", t0=0.6, zoom=(1.0, 1.05), step=3),
+        S(17.6, 4.8, sc_clip, 0.2, name="ao_suelo", t0=0.0, speed=0.27, zoom=(1.0, 1.08), step=3),
         S(22.4, 3.0, sc_wipe_obra, 0.2, a=PAS_ANTES, b=PAS_DESP, la=T["terrazo"], lb=T["nuevo"], w=(0.5, 1.3)),
-        S(25.4, 6.2, sc_scope, 0.3, bg=("clip", "ao_suelo", 2.0, 0.5), items_at=[0.5, 1.2, 2.0, 2.6]),
-        S(31.6, 6.0, sc_ia, 0.3, a=COC_REAL, b=COC_IA, la=T["real"], w=(0.7, 1.6)),
-        S(37.6, 5.4, sc_end, 0.6, bg=COC_IA),
+        S(25.4, 6.2, sc_scope, 0.3, bg=("clip", "ao_suelo", 0.0, 0.2), items_at=[0.5, 1.2, 2.0, 2.6]),
+        S(31.6, 4.4, sc_ia, 0.3, a=COC_REAL, b=COC_IA, la=T["real"], w=(0.5, 1.3)),
+        S(36.0, 5.4, sc_end, 0.6, bg=COC_IA),
     ]
 else:
     SHOTS = [
@@ -74,9 +74,9 @@ else:
         S(6.0, 1.6, sc_clip, 0.2, name="ao_dorm", t0=0.4, title=T["before"]),
         S(7.6, 2.0, sc_clip, 0.2, name="ao_nivel", t0=0.8, step=1),
         S(9.6, 2.0, sc_clip, 0.2, name="ao_ventana", t0=2.4, step=2),
-        S(11.6, 3.6, sc_clip, 0.2, name="ao_suelo", t0=0.6, speed=1.2, step=3),
+        S(11.6, 3.6, sc_clip, 0.2, name="ao_suelo", t0=0.0, speed=0.36, zoom=(1.0, 1.08), step=3),
         S(15.2, 2.4, sc_wipe_obra, 0.2, a=PAS_ANTES, b=PAS_DESP, la=T["terrazo"], lb=T["nuevo"], w=(0.35, 1.0)),
-        S(17.6, 5.0, sc_scope, 0.3, bg=("clip", "ao_suelo", 2.0, 0.5), items_at=[0.5, 1.1, 1.7, 2.3]),
+        S(17.6, 5.0, sc_scope, 0.3, bg=("clip", "ao_suelo", 0.0, 0.2), items_at=[0.5, 1.1, 1.7, 2.3]),
         S(22.6, 4.2, sc_ia, 0.25, a=COC_REAL, b=COC_IA, la=T["real"], w=(0.5, 1.3)),
         S(26.8, 3.2, sc_end, 0.5, bg=COC_IA),
     ]
