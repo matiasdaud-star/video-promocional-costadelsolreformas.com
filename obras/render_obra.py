@@ -400,7 +400,7 @@ def sc_wipe(lt, d, a_path, b_path, la, lb, step=None, ilus=False, w=(0.5, 1.3), 
     a1 = clamp(lt / 0.2) * (1 - ease_io((lt - w[0] - 0.1) / 0.25))
     pill(L, W / 2, y, la, f, a1, pad=30, fg=WHITE)
     a2, dy = reveal(lt, w[1] - 0.1, d + 1, 0.25)
-    pill(L, W / 2, y + dy, lb, f, a2, pad=30)
+    if lb: pill(L, W / 2, y + dy, lb, f, a2, pad=30)
     return flat(fr, L)
 
 def sc_gym(lt, d, w=(0.9, 1.7)):
@@ -602,7 +602,7 @@ def src(spec, lt=0.0):
     if isinstance(spec, tuple): return clip_frame(spec[1], spec[2] + lt * (spec[3] if len(spec) > 3 else 0))
     return still(spec)
 
-def sc_hook_obra(lt, d, a, b, w=(0.55, 1.25), fy=0.5):
+def sc_hook_obra(lt, d, a, b, w=(0.55, 1.25), fy=0.5, ilus=False):
     """Antes → barrido dorado → después, con la pregunta/frase del gancho."""
     w0, w1 = w
     a_im, _, _ = place(src(a, lt), 1.10 - 0.04 * lt, 0.5, fy)
@@ -619,6 +619,7 @@ def sc_hook_obra(lt, d, a, b, w=(0.55, 1.25), fy=0.5):
         ImageDraw.Draw(L).rectangle([xw - 3, 0, xw + 3, H], fill=GOLD_L + (255,))
         gl = new_layer(); ImageDraw.Draw(gl).rectangle([xw - 18, 0, xw + 18, H], fill=WARM + (120,))
         L.alpha_composite(gl.filter(ImageFilter.GaussianBlur(16)))
+    if ilus and p > 0.5: ilus_tag(L, ease_out((p - 0.5) / 0.3))
     big = (150 if FMT == "9x16" else 128) * T.get("hook_k", 1.0)
     yc = CY + (40 if FMT == "9x16" else 10)
     a1 = clamp(lt / 0.12); sc = 0.75 + 0.25 * ease_back(lt / 0.45)
@@ -659,7 +660,20 @@ def sc_wipe_obra(lt, d, a, b, la, lb, step=None, w=(0.5, 1.3), fy=0.5):
     a1 = clamp(lt / 0.2) * (1 - ease_io((lt - w[0] - 0.1) / 0.25))
     pill(L, W / 2, y, la, f, a1, pad=30, fg=WHITE)
     a2, dy = reveal(lt, w[1] - 0.1, d + 1, 0.25)
-    pill(L, W / 2, y + dy, lb, f, a2, pad=30)
+    if lb: pill(L, W / 2, y + dy, lb, f, a2, pad=30)
+    return flat(fr, L)
+
+def sc_ia(lt, d, a, b, la, w=(0.6, 1.4), fy=0.5):
+    """Real → barrido → propuesta generada con IA (con etiqueta «Imagen ilustrativa») y frase arriba."""
+    fr = sc_wipe_obra(lt, d, a, b, la, "", w=w, fy=fy)
+    L = new_layer()
+    p = ease_io((lt - w[0]) / (w[1] - w[0]))
+    if p > 0.5: ilus_tag(L, ease_out((p - 0.5) / 0.3))
+    al, dy = reveal(lt, w[1] + 0.1, d + 1, 0.45)
+    big = 84 if FMT == "9x16" else (70 if not WIDE else 66)
+    y = SAFE_T + (130 if FMT == "9x16" else 80)
+    for i, ln in enumerate(T["ia_t"].split("|")):
+        draw_text(L, ln.strip(), font(SERIF_I, big), W / 2, y + i * big * 1.08 + dy, CREAM, al)
     return flat(fr, L)
 
 def check(L, c, r, a, prog):
