@@ -38,3 +38,4 @@ caseta/logs/
 caseta/audio/*.wav
 caseta/out/stills/
 obras/*/audio/*.wav
+obras/*/out/stills/
