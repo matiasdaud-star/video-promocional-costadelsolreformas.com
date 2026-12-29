@@ -65,7 +65,7 @@ if CUT == "main":
         S(22.4, 3.0, sc_wipe_obra, 0.2, a=PAS_ANTES, b=PAS_DESP, la=T["terrazo"], lb=T["nuevo"], w=(0.5, 1.3)),
         S(25.4, 6.2, sc_scope, 0.3, bg=("clip", "ao_suelo", 2.0, 0.5), items_at=[0.5, 1.2, 2.0, 2.6]),
         S(31.6, 6.0, sc_ia, 0.3, a=COC_REAL, b=COC_IA, la=T["real"], w=(0.7, 1.6)),
-        S(37.6, 5.4, sc_end, 0.4),
+        S(37.6, 5.4, sc_end, 0.6, bg=COC_IA),
     ]
 else:
     SHOTS = [
@@ -78,5 +78,5 @@ else:
         S(15.2, 2.4, sc_wipe_obra, 0.2, a=PAS_ANTES, b=PAS_DESP, la=T["terrazo"], lb=T["nuevo"], w=(0.35, 1.0)),
         S(17.6, 5.0, sc_scope, 0.3, bg=("clip", "ao_suelo", 2.0, 0.5), items_at=[0.5, 1.1, 1.7, 2.3]),
         S(22.6, 4.2, sc_ia, 0.25, a=COC_REAL, b=COC_IA, la=T["real"], w=(0.5, 1.3)),
-        S(26.8, 3.2, sc_end, 0.35),
+        S(26.8, 3.2, sc_end, 0.5, bg=COC_IA),
     ]
