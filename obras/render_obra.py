@@ -550,7 +550,7 @@ def sc_plan(lt, d):
     return flat(fr, L)
 
 LOGO = Image.open(os.path.join(ROOT, "brand", "logo-blanco-nuevo.png")).convert("RGBA")
-def sc_end(lt, d, bg=None):
+def sc_end(lt, d, bg=None, ilus=True):
     if bg:      # la cocina renovada sigue visible detrás de la tarjeta final
         im, _, _ = place(src(bg), 1.04 + 0.02 * lt, 0.5, 0.5)
         base = Image.blend(im, NAVYBG, 0.58).convert("RGBA")
@@ -600,7 +600,7 @@ def sc_end(lt, d, bg=None):
         draw_text(L, PHONE, font(SANS_B, 54), cx, by, WHITE, a, track=3, shadow=False)
     a, dy = reveal(lt, 2.0, d + 5, 0.5)
     draw_text(L, T["url"], font(SANS, 36), cx, y_url + dy, CREAM, a, track=2)
-    if bg: ilus_tag(L, 0.9)
+    if bg and ilus: ilus_tag(L, 0.9)
     base.alpha_composite(L)
     return base.convert("RGB")
 

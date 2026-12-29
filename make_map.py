@@ -105,6 +105,8 @@ def camera(t):
 CITIES = [("Estepona", 36.426, -5.146), ("Marbella", 36.510, -4.885), ("Fuengirola", 36.540, -4.625)]
 if os.environ.get("MAP_CITIES") == "benalmadena":
     CITIES = [("Fuengirola", 36.540, -4.625), ("Málaga", 36.721, -4.421)]
+elif os.environ.get("MAP_CITIES") == "estepona":
+    CITIES = [("Marbella", 36.510, -4.885), ("Málaga", 36.721, -4.421)]
 
 _glow = None
 def frame(t):
