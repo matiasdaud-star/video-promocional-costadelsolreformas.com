@@ -43,7 +43,7 @@ VO_TXT = {
         "Costa del Sol Reformas. | Ask for your free quote."],
 }[LANG]
 VO_LEN = {"es": [7.24, 3.47, 2.12, 5.72, 5.96, 3.63, 3.08],      # voz: Eduardo Belmonte
-          "en": [7.24, 3.47, 2.12, 5.72, 5.96, 3.63, 3.08]}[LANG]  # se actualiza al grabar el inglés
+          "en": [6.19, 3.16, 2.12, 4.28, 6.43, 4.05, 3.00]}[LANG]  # inglés también con Eduardo
 
 S = lambda t, d, fn, fade=0.0, **kw: dict(t=t, d=d, fn=fn, fade=fade, kw=kw)
 COC_ANTES = ("clip", "ao_cocina_antes", 0.4)
@@ -52,7 +52,7 @@ COC_REAL = os.path.join(ASSETS, "cocina_antes.jpg")
 PAS_ANTES = ("clip", "ao_pasillo", 1.5)
 PAS_DESP = ("clip", "ao_suelo", 0.3)
 TM = TIEMPOS[CUT]
-VO_AT, TOTAL = TM["VO_AT"], TM["TOTAL"]
+VO_AT, TOTAL = TM.get("VO_AT_" + LANG, TM["VO_AT"]), TM["TOTAL"]
 if CUT == "main":
     SHOTS = [
         S(0.0, 3.4, sc_hook_obra, a=COC_REAL, b=COC_IA, ilus=True),

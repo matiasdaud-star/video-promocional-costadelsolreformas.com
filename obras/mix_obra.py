@@ -26,7 +26,7 @@ def xfade_concat(parts, xf=0.25):
     return out
 
 def main():
-    TOTAL, VO_AT, cuts = TM["TOTAL"], TM["VO_AT"], TM["CUTS"]
+    TOTAL, VO_AT, cuts = TM["TOTAL"], TM.get("VO_AT_" + LANG, TM["VO_AT"]), TM["CUTS"]
     if TOTAL > 30.0:            # alarga la música repitiendo compases del medio
         A_END = 20.0; B0 = A_END - 4 * BAR
         parts = [load(MUSIC, 0, A_END + 0.25)]

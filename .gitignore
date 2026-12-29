@@ -37,3 +37,4 @@ x265_2pass.log*
 caseta/logs/
 caseta/audio/*.wav
 caseta/out/stills/
+obras/*/audio/*.wav
