@@ -62,9 +62,10 @@ Completar cuando salgan las publicaciones programadas:
 | Red | Fecha (hora España) | Enlace |
 |---|---|---|
 | TikTok ES | 2 ene 2027, 13:00 | pendiente |
-| YouTube Short ES | 2 ene 2027, 18:00 | pendiente |
+| YouTube Short ES | 2 ene 2027, 18:00 | https://www.youtube.com/watch?v=luxudj814NM (privado hasta esa hora) |
 | Instagram ES | 2 ene 2027, 19:00 | pendiente |
 | Facebook ES | 2 ene 2027, 19:15 | pendiente |
-| YouTube 16:9 ES | 3 ene 2027, 18:00 | pendiente |
-| TikTok / YouTube Short / Instagram / Facebook EN | 5 ene 2027 | pendiente |
-| YouTube 16:9 EN | 6 ene 2027, 18:00 | pendiente |
+| YouTube 16:9 ES | 3 ene 2027, 18:00 | https://www.youtube.com/watch?v=S6Yry0tZXto (privado hasta esa hora) |
+| YouTube Short EN | 5 ene 2027, 18:00 | https://www.youtube.com/watch?v=QJKZAtaBF3s (privado hasta esa hora) |
+| TikTok / Instagram / Facebook EN | 5 ene 2027 | pendiente |
+| YouTube 16:9 EN | 6 ene 2027, 18:00 | https://www.youtube.com/watch?v=DI9bEEQeaYE (privado hasta esa hora) |
